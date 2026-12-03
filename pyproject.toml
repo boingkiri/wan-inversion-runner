@@ -1,0 +1,46 @@
+[project]
+name = "wan-inversion-runner"
+version = "0.1.0"
+description = "Resumable Wan2.1-T2V-1.3B inversion feature extraction (token-mean block outputs) over a video index."
+requires-python = "==3.10.*"
+license = "MIT"
+# Pinned to the lab environment that produced the reference features (videodiffusionphysics/.venv).
+dependencies = [
+    "torch==2.7.0",
+    "torchvision==0.22.0",
+    "diffusers==0.41.0",
+    "transformers==5.20.2",
+    "tokenizers==0.23.3",
+    "accelerate==1.15.0",
+    "huggingface-hub==1.33.0",
+    "safetensors==0.8.0",
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "pillow==12.3.0",
+    "opencv-python-headless==5.1.0.95",
+    "ftfy==6.3.1",
+    "regex==2026.9.29",
+    "sentencepiece==0.2.3",
+    "protobuf==7.36.2",
+    "imageio==2.38.0",
+    "imageio-ffmpeg==0.8.2",
+    "av==17.1.0",
+    "h5py==3.16.0",
+    "lightning==2.6.6",
+    "pytorch-lightning==2.6.6",
+    "pyyaml==6.0.4",
+    "rich==15.0.0",
+    "tqdm==4.70.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

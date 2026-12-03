@@ -1,0 +1,8 @@
+.venv/
+videodiffusionphysics/
+data/
+out/
+logs/
+merged/
+__pycache__/
+*.pyc
